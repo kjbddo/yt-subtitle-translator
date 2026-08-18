@@ -1,0 +1,2 @@
+/* 오버레이 스타일은 createOverlay가 인라인으로 적용하며, 여기서는 최소 기본값만 둔다. */
+.yst-overlay { pointer-events: none; }

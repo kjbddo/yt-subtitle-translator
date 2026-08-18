@@ -1,0 +1,37 @@
+{
+  "manifest_version": 3,
+  "name": "YouTube 자막 번역",
+  "version": "0.1.0",
+  "description": "유튜브 영상의 자막을 원하는 언어로 번역해 플레이어 위에 보여줍니다.",
+  "permissions": ["storage"],
+  "host_permissions": [
+    "https://www.youtube.com/*",
+    "https://translate.googleapis.com/*"
+  ],
+  "background": {
+    "service_worker": "background.js",
+    "type": "module"
+  },
+  "content_scripts": [
+    {
+      "matches": ["https://www.youtube.com/*"],
+      "js": ["main-world.js"],
+      "world": "MAIN",
+      "run_at": "document_start"
+    },
+    {
+      "matches": ["https://www.youtube.com/*"],
+      "js": ["content.js"],
+      "css": ["overlay.css"],
+      "run_at": "document_idle"
+    }
+  ],
+  "options_ui": {
+    "page": "options.html",
+    "open_in_tab": true
+  },
+  "action": {
+    "default_title": "YouTube 자막 번역 설정"
+  },
+  "icons": {}
+}

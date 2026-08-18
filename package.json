@@ -1,0 +1,20 @@
+{
+  "name": "yt-subtitle-translator",
+  "version": "0.1.0",
+  "private": true,
+  "type": "module",
+  "description": "유튜브 해외 영상의 자막을 번역해 오버레이하는 크롬 확장 프로그램",
+  "scripts": {
+    "build": "node scripts/build.mjs",
+    "typecheck": "tsc --noEmit",
+    "test": "vitest run",
+    "test:watch": "vitest"
+  },
+  "devDependencies": {
+    "@types/chrome": "^0.0.287",
+    "esbuild": "^0.24.0",
+    "jsdom": "^25.0.1",
+    "typescript": "^5.7.2",
+    "vitest": "^2.1.8"
+  }
+}
