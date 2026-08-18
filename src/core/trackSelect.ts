@@ -32,3 +32,8 @@ function score(track: CaptionTrack): number {
   const english = baseLang(track.languageCode) === 'en' ? 0 : 1;
   return auto + english;
 }
+
+/** 캐시 키에 쓸 트랙 식별자. 같은 언어라도 자동 생성 자막은 따로 본다. */
+export function trackIdOf(track: CaptionTrack): string {
+  return track.kind === 'asr' ? `${track.languageCode}.asr` : track.languageCode;
+}

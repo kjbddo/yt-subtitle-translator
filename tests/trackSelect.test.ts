@@ -47,3 +47,15 @@ describe('pickCaptionTrack', () => {
     expect(pickCaptionTrack([track('KO')], 'ko')).toEqual({ kind: 'already-target' });
   });
 });
+
+describe('trackIdOf', () => {
+  it('언어 코드로 트랙을 구분한다', async () => {
+    const { trackIdOf } = await import('../src/core/trackSelect');
+    expect(trackIdOf(track('en'))).toBe('en');
+  });
+
+  it('자동 생성 자막은 접미사로 구분한다', async () => {
+    const { trackIdOf } = await import('../src/core/trackSelect');
+    expect(trackIdOf(track('en', 'asr'))).toBe('en.asr');
+  });
+});
